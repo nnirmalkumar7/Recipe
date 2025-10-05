@@ -1,0 +1,69 @@
+/* Dark Mode Theme Variables */
+[data-theme="dark"] {
+  --primary-color: #ff7849;
+  --primary-hover: #ff6b35;
+  --secondary-color: #ffa726;
+  --accent-color: #4caf50;
+  --background-color: #121212;
+  --surface-color: #1e1e1e;
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0b0;
+  --border-color: #333333;
+  --shadow-light: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* Light Mode (Default) */
+[data-theme="light"] {
+  --primary-color: #ff6b35;
+  --primary-hover: #e85a30;
+  --secondary-color: #f7931e;
+  --accent-color: #2ecc71;
+  --background-color: #fafafa;
+  --surface-color: #ffffff;
+  --text-primary: #2c3e50;
+  --text-secondary: #7f8c8d;
+  --border-color: #e1e8ed;
+  --shadow-light: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Auto-detect system preference if no theme is set */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --primary-color: #ff7849;
+    --primary-hover: #ff6b35;
+    --secondary-color: #ffa726;
+    --accent-color: #4caf50;
+    --background-color: #121212;
+    --surface-color: #1e1e1e;
+    --text-primary: #ffffff;
+    --text-secondary: #b0b0b0;
+    --border-color: #333333;
+    --shadow-light: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Theme transition for smooth switching */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Dark mode specific adjustments */
+[data-theme="dark"] .hero {
+  background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+}
+
+[data-theme="dark"] .category-card:hover {
+  background-color: #2d3748;
+}
+
+[data-theme="dark"] .form-input {
+  background-color: var(--surface-color);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
